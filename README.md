@@ -1,52 +1,30 @@
 # SVG CSS Filter Generator
 
-A clean, minimalist web application for generating and previewing CSS filter effects on SVG images.
+Web application for generating CSS filter values with real-time preview on SVG elements.
 
 ## Features
 
-### 🎨 Filter Controls
-- **14 adjustable CSS filters**: blur, brightness, contrast, grayscale, hue-rotate, invert, opacity, saturate, sepia
-- **Advanced drop shadow**: X/Y position, blur, color picker, and opacity controls
-- **Real-time preview**: See changes instantly on multiple SVG elements
-- **Copy to clipboard**: One-click copy of generated CSS filter code
-
-### 🎯 Presets
-16 one-click filter presets:
-- Normal, Grayscale, Vintage, Noir
-- Bright, Dark, Soft Focus, Sharpen
-- Warm, Cold, Drop Shadow, Glow
-- Invert, Vibrant, Faded, Retro
-
-### 🎨 Design
-- Clean black, white, and grey color scheme
-- No-scroll, single-page layout
-- Centered SVG display (Google logo style)
-- Responsive design for mobile and desktop
-- Transparent SVG containers for clear filter visibility
+- 14 CSS filter controls: blur, brightness, contrast, grayscale, hue-rotate, invert, opacity, saturate, sepia, drop-shadow (with x, y, blur, color, opacity)
+- 16 presets: Normal, Grayscale, Vintage, Noir, Bright, Dark, Soft Focus, Sharpen, Warm, Cold, Drop Shadow, Glow, Invert, Vibrant, Faded, Retro
+- Real-time preview on multiple SVG elements
+- Copy generated CSS to clipboard
+- Reset all filters
 
 ## Usage
 
-1. Open `index.html` in a web browser
-2. Adjust filter controls using the sliders
-3. Try preset filters for quick effects
-4. Copy the generated CSS filter code
-5. Use the reset button to clear all filters
+Open `index.html` in a browser. Adjust sliders to modify filters. Click copy button to get CSS output.
 
-## SVG Assets
+## Files
 
-The application includes three SVG icons:
-- Camera flip icon
-- Flash off icon
-- Rainbow icon (with vibrant gradient colors)
+- `index.html` - Main application
+- `noun-flip-camera-34865.svg` - Camera icon
+- `noun-flash-off-6967629.svg` - Flash off icon  
+- `noun-rainbow-6694436.svg` - Rainbow icon with gradient colors
 
-## Browser Compatibility
+## Browser Support
 
-Works on all modern browsers that support CSS filters:
-- Chrome
-- Firefox
-- Safari
-- Edge
+Requires CSS filter support (all modern browsers).
 
-## License
+## Attribution
 
-SVG icons are from the Noun Project with attribution preserved in the files.
+SVG icons from Noun Project with attribution preserved.
