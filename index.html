@@ -29,6 +29,62 @@
             margin: 0 auto;
         }
 
+        .url-input-section {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .svg-url-input {
+            flex: 1;
+            max-width: 500px;
+            padding: 12px 15px;
+            border: 1px solid #d0d0d0;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+            transition: border-color 0.3s ease;
+        }
+
+        .svg-url-input:focus {
+            outline: none;
+            border-color: #666666;
+        }
+
+        .svg-url-input::placeholder {
+            color: #999999;
+        }
+
+        .load-svg-btn, .clear-svg-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .load-svg-btn {
+            background: #333333;
+            color: white;
+        }
+
+        .load-svg-btn:hover {
+            background: #000000;
+        }
+
+        .clear-svg-btn {
+            background: #666666;
+            color: white;
+        }
+
+        .clear-svg-btn:hover {
+            background: #333333;
+        }
+
         .svg-display {
             display: flex;
             justify-content: center;
@@ -46,12 +102,27 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.3s ease;
+            transition: all 0.3s ease;
             position: relative;
         }
 
         .svg-item:hover {
             transform: scale(1.05);
+        }
+
+        /* When user SVG is loaded */
+        .svg-display.has-user-svg .svg-item.internal-svg {
+            width: 100px;
+            height: 100px;
+            opacity: 0.8;
+        }
+
+        .svg-display.has-user-svg .svg-item.user-svg {
+            width: 300px;
+            height: 300px;
+            border: 2px solid #333333;
+            border-radius: 8px;
+            padding: 20px;
         }
 
         .svg-item img,
@@ -286,13 +357,35 @@
         }
 
         @media (max-width: 768px) {
+            .url-input-section {
+                flex-direction: column;
+            }
+            
+            .svg-url-input {
+                max-width: 100%;
+            }
+            
+            .load-svg-btn, .clear-svg-btn {
+                width: 100%;
+            }
+            
             .svg-display {
-                gap: 30px;
+                gap: 20px;
             }
             
             .svg-item {
                 width: 150px;
                 height: 150px;
+            }
+            
+            .svg-display.has-user-svg .svg-item.internal-svg {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .svg-display.has-user-svg .svg-item.user-svg {
+                width: 200px;
+                height: 200px;
             }
             
             .presets-grid {
@@ -312,6 +405,15 @@
 </head>
 <body>
     <div class="container">
+        <div class="url-input-section">
+            <input type="url" 
+                   id="svgUrlInput" 
+                   placeholder="Paste SVG URL (must end with .svg)"
+                   class="svg-url-input">
+            <button class="load-svg-btn" onclick="loadUserSvg()">Load SVG</button>
+            <button class="clear-svg-btn" onclick="clearUserSvg()" style="display: none;">Clear</button>
+        </div>
+        
         <div class="svg-display" id="svgDisplay"></div>
         
         <div class="presets-section">
@@ -471,35 +573,128 @@
             'noun-flash-off-6967629.svg',
             'noun-rainbow-6694436.svg'
         ];
+        
+        let userSvgUrl = null;
 
         // Load SVGs/images
         function loadImages() {
             const svgDisplay = document.getElementById('svgDisplay');
             svgDisplay.innerHTML = '';
+            svgDisplay.classList.remove('has-user-svg');
             
-            svgFiles.forEach(file => {
-                const container = document.createElement('div');
-                container.className = 'svg-item';
+            // If user has loaded an SVG, display it prominently
+            if (userSvgUrl) {
+                svgDisplay.classList.add('has-user-svg');
                 
-                if (file.endsWith('.svg')) {
-                    // For SVG files, we'll load them as object elements to apply filters
+                // Add user SVG in center
+                const userContainer = document.createElement('div');
+                userContainer.className = 'svg-item user-svg';
+                const userObject = document.createElement('object');
+                userObject.data = userSvgUrl;
+                userObject.type = 'image/svg+xml';
+                userObject.style.width = '100%';
+                userObject.style.height = '100%';
+                userObject.onerror = function() {
+                    alert('Failed to load SVG. Please check the URL.');
+                    clearUserSvg();
+                };
+                userContainer.appendChild(userObject);
+                svgDisplay.appendChild(userContainer);
+                
+                // Add internal SVGs as smaller items
+                svgFiles.forEach(file => {
+                    const container = document.createElement('div');
+                    container.className = 'svg-item internal-svg';
+                    
                     const object = document.createElement('object');
                     object.data = file;
                     object.type = 'image/svg+xml';
                     object.style.width = '100%';
                     object.style.height = '100%';
                     container.appendChild(object);
-                } else {
-                    // For other image formats
-                    const img = document.createElement('img');
-                    img.src = file;
-                    img.alt = file;
-                    container.appendChild(img);
-                }
-                
-                svgDisplay.appendChild(container);
-            });
+                    
+                    svgDisplay.appendChild(container);
+                });
+            } else {
+                // Default display without user SVG
+                svgFiles.forEach(file => {
+                    const container = document.createElement('div');
+                    container.className = 'svg-item internal-svg';
+                    
+                    if (file.endsWith('.svg')) {
+                        const object = document.createElement('object');
+                        object.data = file;
+                        object.type = 'image/svg+xml';
+                        object.style.width = '100%';
+                        object.style.height = '100%';
+                        container.appendChild(object);
+                    } else {
+                        const img = document.createElement('img');
+                        img.src = file;
+                        img.alt = file;
+                        container.appendChild(img);
+                    }
+                    
+                    svgDisplay.appendChild(container);
+                });
+            }
+            
+            // Reapply current filters
+            updateFilter();
         }
+        
+        // Load user SVG from URL
+        function loadUserSvg() {
+            const input = document.getElementById('svgUrlInput');
+            const url = input.value.trim();
+            
+            if (!url) {
+                alert('Please enter a URL');
+                return;
+            }
+            
+            if (!url.endsWith('.svg')) {
+                alert('URL must end with .svg');
+                return;
+            }
+            
+            // Basic URL validation
+            try {
+                new URL(url);
+            } catch (e) {
+                alert('Please enter a valid URL');
+                return;
+            }
+            
+            userSvgUrl = url;
+            document.querySelector('.load-svg-btn').style.display = 'none';
+            document.querySelector('.clear-svg-btn').style.display = 'inline-block';
+            input.disabled = true;
+            
+            loadImages();
+        }
+        
+        // Clear user SVG and restore default view
+        function clearUserSvg() {
+            userSvgUrl = null;
+            const input = document.getElementById('svgUrlInput');
+            input.value = '';
+            input.disabled = false;
+            document.querySelector('.load-svg-btn').style.display = 'inline-block';
+            document.querySelector('.clear-svg-btn').style.display = 'none';
+            
+            loadImages();
+        }
+        
+        // Handle Enter key in URL input
+        document.addEventListener('DOMContentLoaded', function() {
+            const input = document.getElementById('svgUrlInput');
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    loadUserSvg();
+                }
+            });
+        });
 
         // Initialize on load
         loadImages();
