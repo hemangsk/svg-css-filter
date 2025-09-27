@@ -14,36 +14,59 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
             background: #ffffff;
-            min-height: 100vh;
+            height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-            overflow-x: hidden;
+            padding: 0;
+            overflow: hidden;
+            margin: 0;
         }
 
         .container {
             width: 100%;
-            max-width: 1200px;
+            max-width: 1400px;
+            height: 100%;
             margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            padding: 20px 0;
+        }
+        
+        .bottom-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px;
+            background: #f5f5f5;
+            border-top: 1px solid #e0e0e0;
         }
 
         .url-input-section {
             display: flex;
-            gap: 10px;
-            margin-bottom: 30px;
+            gap: 8px;
             justify-content: center;
             align-items: center;
+            flex-shrink: 0;
+            margin-top: 20px;
         }
 
         .svg-url-input {
             flex: 1;
+            width: 500px;
             max-width: 500px;
-            padding: 12px 15px;
+            padding: 8px 12px;
             border: 1px solid #d0d0d0;
             border-radius: 6px;
-            font-size: 14px;
+            font-size: 13px;
             background: white;
             transition: border-color 0.3s ease;
         }
@@ -58,10 +81,10 @@
         }
 
         .load-svg-btn, .clear-svg-btn {
-            padding: 12px 24px;
+            padding: 8px 16px;
             border: none;
             border-radius: 6px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -89,15 +112,15 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 60px;
-            margin-bottom: 40px;
+            gap: 50px;
             flex-wrap: wrap;
-            min-height: 250px;
+            flex-shrink: 0;
+            height: 250px;
         }
 
         .svg-item {
-            width: 200px;
-            height: 200px;
+            width: 220px;
+            height: 220px;
             background: transparent;
             display: flex;
             align-items: center;
@@ -114,15 +137,15 @@
         .svg-display.has-user-svg .svg-item.internal-svg {
             width: 100px;
             height: 100px;
-            opacity: 0.8;
+            opacity: 0.7;
         }
 
         .svg-display.has-user-svg .svg-item.user-svg {
-            width: 300px;
-            height: 300px;
+            width: 280px;
+            height: 220px;
             border: 2px solid #333333;
             border-radius: 8px;
-            padding: 20px;
+            padding: 15px;
         }
 
         .svg-item img,
@@ -137,35 +160,34 @@
         .presets-section {
             background: #f5f5f5;
             border: 1px solid #e0e0e0;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 6px;
+            padding: 8px;
+            flex-shrink: 0;
         }
 
         .presets-section h3 {
-            margin: 0 0 15px 0;
+            margin: 0 0 6px 0;
             color: #000000;
-            font-size: 16px;
+            font-size: 11px;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
         .presets-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-            gap: 10px;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 4px;
         }
 
         .preset-btn {
             background: white;
             color: #333333;
             border: 1px solid #d0d0d0;
-            padding: 10px 15px;
-            border-radius: 6px;
+            padding: 4px 6px;
+            border-radius: 3px;
             cursor: pointer;
-            font-size: 13px;
+            font-size: 10px;
             font-weight: 500;
             transition: all 0.2s ease;
             white-space: nowrap;
@@ -185,24 +207,34 @@
         .controls {
             background: #f5f5f5;
             border: 1px solid #e0e0e0;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 6px;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            height: fit-content;
         }
 
         .filter-controls {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-            margin-bottom: 20px;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-bottom: 4px;
+            max-height: 180px;
+            overflow-y: auto;
+            padding-right: 3px;
         }
 
         .control-group {
             background: white;
             border: 1px solid #e0e0e0;
-            padding: 12px;
-            border-radius: 8px;
+            padding: 4px;
+            border-radius: 3px;
             transition: border-color 0.3s ease;
+            height: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .control-group:hover {
@@ -215,25 +247,25 @@
             justify-content: space-between;
             color: #000000;
             font-weight: 500;
-            font-size: 14px;
-            margin-bottom: 8px;
+            font-size: 12px;
+            margin-bottom: 4px;
         }
 
         .value-display {
             color: #000000;
             font-weight: 600;
-            font-size: 13px;
+            font-size: 11px;
             background: #f5f5f5;
-            padding: 2px 8px;
-            border-radius: 4px;
+            padding: 1px 6px;
+            border-radius: 3px;
         }
 
         .control-group input[type="range"] {
             width: 100%;
             -webkit-appearance: none;
             appearance: none;
-            height: 6px;
-            border-radius: 3px;
+            height: 4px;
+            border-radius: 2px;
             background: #d0d0d0;
             outline: none;
             transition: background 0.2s;
@@ -246,8 +278,8 @@
         .control-group input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 18px;
-            height: 18px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
             background: #333333;
             cursor: pointer;
@@ -261,8 +293,8 @@
         }
 
         .control-group input[type="range"]::-moz-range-thumb {
-            width: 18px;
-            height: 18px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
             background: #333333;
             cursor: pointer;
@@ -276,32 +308,33 @@
         }
 
         .control-group input[type="color"] {
-            width: 50px;
-            height: 30px;
+            width: 40px;
+            height: 20px;
             border: none;
-            border-radius: 6px;
+            border-radius: 3px;
             cursor: pointer;
         }
 
         .output-section {
             background: #000000;
-            border-radius: 8px;
-            padding: 20px;
+            border-radius: 4px;
+            padding: 8px;
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 8px;
+            flex-shrink: 0;
         }
 
         .filter-output {
             flex: 1;
             font-family: 'Monaco', 'Courier New', monospace;
-            font-size: 14px;
+            font-size: 11px;
             color: #ffffff;
             background: #1a1a1a;
-            padding: 12px 15px;
-            border-radius: 6px;
+            padding: 6px 8px;
+            border-radius: 3px;
             word-break: break-all;
-            min-height: 44px;
+            min-height: 28px;
             display: flex;
             align-items: center;
         }
@@ -310,13 +343,14 @@
             background: #333333;
             color: white;
             border: none;
-            padding: 12px 20px;
-            border-radius: 6px;
+            padding: 6px 12px;
+            border-radius: 4px;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             font-weight: 500;
+            font-size: 11px;
             transition: all 0.3s ease;
             white-space: nowrap;
         }
@@ -335,20 +369,21 @@
         }
 
         .copy-icon {
-            width: 18px;
-            height: 18px;
+            width: 14px;
+            height: 14px;
         }
 
         .reset-btn {
             background: #666666;
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
+            padding: 6px 12px;
+            border-radius: 4px;
             cursor: pointer;
             font-weight: 500;
+            font-size: 11px;
             transition: all 0.3s ease;
-            margin-top: 15px;
+            margin-top: 6px;
         }
 
         .reset-btn:hover {
@@ -405,40 +440,43 @@
 </head>
 <body>
     <div class="container">
-        <div class="url-input-section">
-            <input type="url" 
-                   id="svgUrlInput" 
-                   placeholder="Paste SVG URL (must end with .svg)"
-                   class="svg-url-input">
-            <button class="load-svg-btn" onclick="loadUserSvg()">Load SVG</button>
-            <button class="clear-svg-btn" onclick="clearUserSvg()" style="display: none;">Clear</button>
-        </div>
-        
-        <div class="svg-display" id="svgDisplay"></div>
-        
-        <div class="presets-section">
-            <h3>Presets</h3>
-            <div class="presets-grid">
-                <button class="preset-btn" onclick="applyPreset('normal')">Normal</button>
-                <button class="preset-btn" onclick="applyPreset('grayscale')">Grayscale</button>
-                <button class="preset-btn" onclick="applyPreset('vintage')">Vintage</button>
-                <button class="preset-btn" onclick="applyPreset('noir')">Noir</button>
-                <button class="preset-btn" onclick="applyPreset('bright')">Bright</button>
-                <button class="preset-btn" onclick="applyPreset('dark')">Dark</button>
-                <button class="preset-btn" onclick="applyPreset('blur')">Soft Focus</button>
-                <button class="preset-btn" onclick="applyPreset('sharpen')">Sharpen</button>
-                <button class="preset-btn" onclick="applyPreset('warm')">Warm</button>
-                <button class="preset-btn" onclick="applyPreset('cold')">Cold</button>
-                <button class="preset-btn" onclick="applyPreset('shadow')">Drop Shadow</button>
-                <button class="preset-btn" onclick="applyPreset('glow')">Glow</button>
-                <button class="preset-btn" onclick="applyPreset('invert')">Invert</button>
-                <button class="preset-btn" onclick="applyPreset('saturate')">Vibrant</button>
-                <button class="preset-btn" onclick="applyPreset('desaturate')">Faded</button>
-                <button class="preset-btn" onclick="applyPreset('retro')">Retro</button>
+        <div class="main-content">
+            <div class="svg-display" id="svgDisplay"></div>
+            
+            <div class="url-input-section">
+                <input type="url" 
+                       id="svgUrlInput" 
+                       placeholder="Paste SVG URL (must end with .svg)"
+                       class="svg-url-input">
+                <button class="load-svg-btn" onclick="loadUserSvg()">Load SVG</button>
+                <button class="clear-svg-btn" onclick="clearUserSvg()" style="display: none;">Clear</button>
             </div>
         </div>
         
-        <div class="controls">
+        <div class="bottom-controls">
+            <div class="presets-section">
+                <h3>Presets</h3>
+                <div class="presets-grid">
+                    <button class="preset-btn" onclick="applyPreset('normal')">Normal</button>
+                    <button class="preset-btn" onclick="applyPreset('grayscale')">Grayscale</button>
+                    <button class="preset-btn" onclick="applyPreset('vintage')">Vintage</button>
+                    <button class="preset-btn" onclick="applyPreset('noir')">Noir</button>
+                    <button class="preset-btn" onclick="applyPreset('bright')">Bright</button>
+                    <button class="preset-btn" onclick="applyPreset('dark')">Dark</button>
+                    <button class="preset-btn" onclick="applyPreset('blur')">Soft Focus</button>
+                    <button class="preset-btn" onclick="applyPreset('sharpen')">Sharpen</button>
+                    <button class="preset-btn" onclick="applyPreset('warm')">Warm</button>
+                    <button class="preset-btn" onclick="applyPreset('cold')">Cold</button>
+                    <button class="preset-btn" onclick="applyPreset('shadow')">Drop Shadow</button>
+                    <button class="preset-btn" onclick="applyPreset('glow')">Glow</button>
+                    <button class="preset-btn" onclick="applyPreset('invert')">Invert</button>
+                    <button class="preset-btn" onclick="applyPreset('saturate')">Vibrant</button>
+                    <button class="preset-btn" onclick="applyPreset('desaturate')">Faded</button>
+                    <button class="preset-btn" onclick="applyPreset('retro')">Retro</button>
+                </div>
+            </div>
+            
+            <div class="controls">
             <div class="filter-controls">
                 <div class="control-group">
                     <label>
@@ -563,6 +601,7 @@
             </div>
             
             <button class="reset-btn" onclick="resetFilters()">Reset All Filters</button>
+            </div>
         </div>
     </div>
 
@@ -685,21 +724,8 @@
             
             loadImages();
         }
-        
-        // Handle Enter key in URL input
-        document.addEventListener('DOMContentLoaded', function() {
-            const input = document.getElementById('svgUrlInput');
-            input.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    loadUserSvg();
-                }
-            });
-        });
 
-        // Initialize on load
-        loadImages();
-
-        // Filter state
+        // Filter state - MUST be defined before any function that uses it
         const filterState = {
             blur: 0,
             brightness: 100,
@@ -716,6 +742,9 @@
             dropShadowColor: '#000000',
             dropShadowOpacity: 50
         };
+
+        // Initialize on load
+        loadImages();
 
         // Update filter function
         function updateFilter() {
@@ -775,8 +804,17 @@
             return `rgba(${r}, ${g}, ${b}, ${alpha})`;
         }
 
-        // Add event listeners
-        document.getElementById('blur').addEventListener('input', (e) => {
+        // Add event listeners when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle Enter key in URL input
+            const input = document.getElementById('svgUrlInput');
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    loadUserSvg();
+                }
+            });
+
+            document.getElementById('blur').addEventListener('input', (e) => {
             filterState.blur = parseFloat(e.target.value);
             document.getElementById('blurValue').textContent = `${filterState.blur}px`;
             updateFilter();
@@ -858,6 +896,7 @@
             document.getElementById('dropShadowOpacityValue').textContent = `${filterState.dropShadowOpacity}%`;
             updateFilter();
         });
+        }); // End of DOMContentLoaded
 
         // Copy to clipboard function
         function copyToClipboard() {
